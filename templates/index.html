@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Movie Recommendation System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎬 Movie Recommendation System</h1>
+
+    <!-- Movie Recommendation -->
+
+    <div class="box">
+
+        <h2>Recommend Similar Movies</h2>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="movie"
+                   placeholder="Enter movie name"
+                   required>
+
+            <button type="submit">
+                Recommend
+            </button>
+
+        </form>
+
+        {% if movie_recommendations %}
+
+        <div class="results">
+
+            <ul>
+
+                {% for movie in movie_recommendations %}
+
+                <li>{{ movie }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Genre Recommendation -->
+
+    <div class="box">
+
+        <h2>Recommend By Genre</h2>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="genre"
+                   placeholder="Enter genre"
+                   required>
+
+            <button type="submit">
+                Find Movies
+            </button>
+
+        </form>
+
+        {% if genre_recommendations %}
+
+        <div class="results">
+
+            <ul>
+
+                {% for movie in genre_recommendations %}
+
+                <li>{{ movie }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
